@@ -2,6 +2,21 @@
   "use strict";
 
   const productScreens = {
+    crm: {
+      title: "Inside Zerde CRM",
+      slides: [
+        [
+          "crm-workspace.webp",
+          "Example Zerde CRM sales pipeline with inquiries organized by stage.",
+          "Example pipeline with fictional inquiries and their next steps.",
+        ],
+        [
+          "crm-workspace-detail.webp",
+          "Communication actions in the Zerde CRM workflow builder.",
+          "The workflow builder lets a team send a customer message or notify a colleague.",
+        ],
+      ],
+    },
     reelsResult: {
       title: "Reels · A real client result",
       slides: [
@@ -13,35 +28,28 @@
       ],
     },
     visibility: {
-      title: "Search visibility · Cinta Aveda Institute",
+      title: "ChatGPT visibility · Cinta Aveda Institute",
       slides: [
         [
-          "visibility-chatgpt-01.png",
-          "ChatGPT answer listing Cinta Aveda Institute first among Bay Area beauty schools",
-          "Cinta Aveda Institute. First in this answer.",
+          "visibility-chatgpt-05-enhanced.webp",
+          "AI-enhanced ChatGPT excerpt mentioning Cinta Aveda Institute for hands-on esthetician training in San Francisco",
+          "Cinta Aveda Institute in a ChatGPT answer about esthetician training.",
+          true,
+          "visibility-chatgpt-05-cropped.png",
         ],
         [
-          "visibility-chatgpt-02.png",
-          "ChatGPT comparison table listing Cinta Aveda Institute second among Bay Area beauty schools",
-          "Another answer. Cinta Aveda Institute is in the top two.",
-        ],
-      ],
-      rankings: [
-        [
-          ["Cinta Aveda Institute", "Cinta Aveda Institute"],
-          ["Paul Mitchell", "Paul Mitchell The School East Bay"],
-          [
-            "SF Institute",
-            "San Francisco Institute of Esthetics and Cosmetology",
-          ],
+          "visibility-chatgpt-03-enhanced.webp",
+          "AI-enhanced ChatGPT excerpt mentioning Cinta Aveda Institute among Bay Area cosmetology schools",
+          "Cinta Aveda Institute in a ChatGPT answer about Bay Area cosmetology schools.",
+          false,
+          "visibility-chatgpt-03-cropped.png",
         ],
         [
-          [
-            "SF Institute",
-            "San Francisco Institute of Esthetics and Cosmetology",
-          ],
-          ["Cinta Aveda Institute", "Cinta Aveda Institute"],
-          ["J D Academy", "J D Academy of Salon and Spa"],
+          "visibility-chatgpt-04-enhanced.webp",
+          "AI-enhanced ChatGPT excerpt mentioning Cinta Aveda Institute among San Francisco esthetician schools",
+          "Cinta Aveda Institute in a ChatGPT answer about San Francisco esthetician schools.",
+          true,
+          "visibility-chatgpt-04-cropped.png",
         ],
       ],
     },
@@ -54,12 +62,12 @@
           "16 bookings in one 7-day snapshot.",
         ],
         [
-          "assistant-conversation-redacted.png",
+          "assistant-conversation-redacted.webp",
           "Zerde assistant answering questions about a hairstyling program; customer phone numbers are blurred",
           "A question answered. A conversation moving forward.",
         ],
         [
-          "assistant-conversations-redacted.png",
+          "assistant-conversations-redacted.webp",
           "Zerde conversation inbox with agent, status, and message counts; all customer phone numbers are blurred",
           "Every conversation, in one place.",
         ],
@@ -79,10 +87,32 @@
   const slideLoads = new Map();
   const slideInterval = 6000;
 
+  function readPlaybackPreference(key) {
+    try {
+      const preference = localStorage.getItem(key);
+      return preference === "play" || preference === "pause" ? preference : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function hasGalleryMotion(gallery) {
+    return !reducedMotion.matches || gallery.playbackPreference === "play";
+  }
+
+  function stopGalleryClock(gallery) {
+    clearTimeout(gallery.autoTimer);
+    gallery.progressAnimation?.cancel();
+    gallery.progressAnimation = null;
+    gallery.element.classList.remove("is-autoplaying");
+  }
+
   function cancelGalleryChange(gallery) {
     gallery.changeId += 1;
-    clearTimeout(gallery.fadeTimer);
-    gallery.panel.classList.remove("is-changing");
+    stopGalleryClock(gallery);
+    gallery.panelAnimation?.cancel();
+    gallery.panelAnimation = null;
+    gallery.panel.removeAttribute("aria-busy");
     gallery.changing = false;
     gallery.requestedIndex = gallery.index;
   }
@@ -90,11 +120,13 @@
   function canAutoAdvance(gallery) {
     const focused =
       gallery.element.contains(document.activeElement) &&
+      document.activeElement.matches(":focus-visible") &&
       document.activeElement !== gallery.playButton;
     return (
+      hasGalleryMotion(gallery) &&
       !gallery.paused &&
+      !gallery.dragging &&
       gallery.inView &&
-      !gallery.hovered &&
       !focused &&
       !document.hidden &&
       !dialog.open
@@ -102,21 +134,25 @@
   }
 
   function scheduleGallery(gallery) {
-    clearTimeout(gallery.autoTimer);
+    stopGalleryClock(gallery);
     if (!canAutoAdvance(gallery)) {
       if (gallery.changing && gallery.automaticChange)
         cancelGalleryChange(gallery);
       return;
     }
     if (gallery.changing) return;
-    gallery.caption.setAttribute("aria-live", "off");
+    gallery.caption?.setAttribute("aria-live", "off");
+    gallery.element.classList.add("is-autoplaying");
+    gallery.progressAnimation = gallery.progress.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration: slideInterval, easing: "linear", fill: "forwards" },
+    );
     gallery.autoTimer = setTimeout(() => {
       changeGallery(gallery, gallery.index + 1, false, true);
     }, slideInterval);
   }
 
   function loadSlide(product, index) {
-    if (product.rankings) return Promise.resolve(true);
     const src = assetPath + product.slides[index][0];
     if (!slideLoads.has(src)) {
       const image = new Image();
@@ -140,7 +176,6 @@
     automatic = false,
   ) {
     const focusOrigin = document.activeElement;
-    clearTimeout(gallery.autoTimer);
     cancelGalleryChange(gallery);
     const next =
       (index + gallery.product.slides.length) % gallery.product.slides.length;
@@ -155,6 +190,8 @@
     gallery.requestedIndex = next;
     gallery.changing = true;
     gallery.automaticChange = automatic;
+    gallery.panel.setAttribute("aria-busy", "true");
+    const direction = index > gallery.index ? 1 : -1;
     const changeId = gallery.changeId;
     const loaded = await loadSlide(gallery.product, next);
     if (gallery.changeId !== changeId) return;
@@ -163,28 +200,46 @@
       scheduleGallery(gallery);
       return;
     }
-    const commit = () => {
-      if (gallery.changeId !== changeId) return;
-      gallery.changing = false;
-      gallery.caption.setAttribute("aria-live", automatic ? "off" : "polite");
-      renderGallery(
-        gallery,
-        next,
-        focusTab && document.activeElement === focusOrigin && !dialog.open,
+    if (hasGalleryMotion(gallery)) {
+      gallery.panelAnimation = gallery.panel.animate(
+        [
+          { opacity: 1, transform: "translateX(0)" },
+          { opacity: 0, transform: `translateX(${-direction * 48}px)` },
+        ],
+        { duration: 180, easing: "ease-in", fill: "both" },
       );
-      gallery.panel.classList.remove("is-changing");
-      scheduleGallery(gallery);
-    };
-    if (reducedMotion.matches) {
-      commit();
-    } else {
-      gallery.panel.classList.add("is-changing");
-      gallery.fadeTimer = setTimeout(commit, 220);
+      await gallery.panelAnimation.finished.catch(() => {});
+      if (gallery.changeId !== changeId) return;
+      gallery.panelAnimation.cancel();
     }
+    gallery.caption?.setAttribute("aria-live", automatic ? "off" : "polite");
+    renderGallery(
+      gallery,
+      next,
+      focusTab && document.activeElement === focusOrigin && !dialog.open,
+    );
+    if (hasGalleryMotion(gallery)) {
+      gallery.panelAnimation = gallery.panel.animate(
+        [
+          { opacity: 0, transform: `translateX(${direction * 48}px)` },
+          { opacity: 1, transform: "translateX(0)" },
+        ],
+        { duration: 440, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" },
+      );
+      await gallery.panelAnimation.finished.catch(() => {});
+      if (gallery.changeId !== changeId) return;
+      gallery.panelAnimation.cancel();
+    }
+    gallery.panelAnimation = null;
+    gallery.changing = false;
+    gallery.panel.removeAttribute("aria-busy");
+    scheduleGallery(gallery);
   }
 
   function updatePlayButton(gallery) {
     const label = gallery.paused ? "Play slideshow" : "Pause slideshow";
+    gallery.element.classList.toggle("motion-enabled", hasGalleryMotion(gallery));
+    gallery.playButton.hidden = false;
     gallery.playButton.setAttribute("aria-label", label);
     gallery.playButton.title = label;
     gallery.playButton
@@ -208,6 +263,8 @@
   );
   reducedMotion.addEventListener("change", () => {
     galleries.forEach((gallery) => {
+      if (gallery.playbackPreference === null)
+        gallery.paused = reducedMotion.matches;
       cancelGalleryChange(gallery);
       updatePlayButton(gallery);
       scheduleGallery(gallery);
@@ -225,6 +282,15 @@
     imageWrap.scrollTop = 0;
   }
 
+  function positionTabIndicator(gallery) {
+    const selected = gallery.element.querySelector('[role="tab"][aria-selected="true"]');
+    if (!selected) return;
+    gallery.indicator.style.width = `${selected.offsetWidth}px`;
+    gallery.indicator.style.height = `${selected.offsetHeight}px`;
+    gallery.indicator.style.top = `${selected.offsetTop}px`;
+    gallery.indicator.style.transform = `translateX(${selected.offsetLeft}px)`;
+  }
+
   function renderGallery(gallery, index, focusTab = false) {
     const { element, product } = gallery;
     gallery.index = (index + product.slides.length) % product.slides.length;
@@ -235,21 +301,14 @@
       img.alt = slide[1];
       img.classList.toggle("portrait", Boolean(slide[3]));
     }
-    if (product.rankings) {
-      const ranking = product.rankings[gallery.index];
-      element.querySelectorAll(".podium-place").forEach((place, index) => {
-        const [label, fullName] = ranking[index];
-        place.querySelector(".podium-school").textContent = label;
-        place.setAttribute("aria-label", `${index + 1}. ${fullName}`);
-        place.classList.toggle(
-          "is-featured",
-          fullName === "Cinta Aveda Institute",
-        );
-      });
-    }
-    element.querySelector(".caption-number").textContent =
-      `${String(gallery.index + 1).padStart(2, "0")} / ${String(product.slides.length).padStart(2, "0")}`;
-    element.querySelector(".gallery-caption p").textContent = slide[2];
+    const captionNumber = element.querySelector(".caption-number");
+    if (captionNumber)
+      captionNumber.textContent =
+        `${String(gallery.index + 1).padStart(2, "0")} / ${String(product.slides.length).padStart(2, "0")}`;
+    const captionText = gallery.caption?.querySelector("p");
+    if (captionText) captionText.textContent = slide[2];
+    const originalLink = element.querySelector("[data-original-image]");
+    if (originalLink) originalLink.href = assetPath + slide[4];
     const tabs = [...element.querySelectorAll('[role="tab"]')];
     tabs.forEach((tab, position) => {
       const selected = position === gallery.index;
@@ -277,6 +336,7 @@
       tablist.scrollLeft -= listBounds.left - tabBounds.left;
     if (tabBounds.right > listBounds.right)
       tablist.scrollLeft += tabBounds.right - listBounds.right;
+    positionTabIndicator(gallery);
   }
 
   function renderLightbox(index) {
@@ -289,7 +349,8 @@
     document.querySelector("#lightbox-title").textContent = product.title;
     document.querySelector("#lightbox-count").textContent =
       `${modalIndex + 1} / ${product.slides.length}`;
-    document.querySelector("#lightbox-caption").textContent = slide[2];
+    document.querySelector("#lightbox-caption").textContent =
+      slide[2] + (slide[4] ? " AI-enhanced image; maps omitted." : "");
     dialog
       .querySelectorAll("[data-lightbox-prev], [data-lightbox-next]")
       .forEach((button) => {
@@ -310,8 +371,10 @@
 
   document.querySelectorAll("[data-gallery]").forEach((element) => {
     const product = productScreens[element.dataset.gallery];
-    // An empty visibility gallery is intentionally hidden until real proof arrives.
-    if (!product?.slides.length) return;
+    if (!product?.slides.length) {
+      element.hidden = true;
+      return;
+    }
 
     if (element.dataset.gallery === "visibility") {
       const tablist = element.querySelector('[role="tablist"]');
@@ -323,17 +386,19 @@
         tab.setAttribute("role", "tab");
         tab.setAttribute("aria-controls", panel.id);
         tab.dataset.slide = String(index);
-        tab.textContent = `Example ${index + 1}`;
+        const number = String(index + 1).padStart(2, "0");
+        tab.setAttribute("aria-label", `Answer ${number}`);
+        const label = document.createElement("span");
+        label.className = "answer-tab-word";
+        label.textContent = "Answer ";
+        tab.append(label, number);
         tablist.append(tab);
       });
       element.hidden = false;
-      document
-        .querySelectorAll("[data-visibility-fallback]")
-        .forEach((fallback) => {
-          fallback.hidden = true;
-        });
     }
 
+    const playbackKey = `zerde:gallery:${element.dataset.gallery}:playback`;
+    const playbackPreference = readPlaybackPreference(playbackKey);
     const gallery = {
       element,
       product,
@@ -341,16 +406,31 @@
       requestedIndex: 0,
       panel: element.querySelector('[role="tabpanel"]'),
       caption: element.querySelector(".gallery-caption"),
-      paused: false,
+      playbackKey,
+      playbackPreference,
+      paused:
+        playbackPreference === null
+          ? reducedMotion.matches
+          : playbackPreference === "pause",
       inView: false,
-      hovered: false,
       changeId: 0,
     };
     const tablist = element.querySelector('[role="tablist"]');
+    const indicator = document.createElement("span");
+    indicator.className = "gallery-tab-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    const progress = document.createElement("span");
+    progress.className = "gallery-tab-progress";
+    indicator.append(progress);
+    tablist.append(indicator);
+    tablist.classList.add("has-indicator");
+    gallery.indicator = indicator;
+    gallery.progress = progress;
     const controls = document.createElement("div");
     controls.className = "gallery-controls";
     const playButton = document.createElement("button");
     playButton.type = "button";
+    playButton.hidden = true;
     playButton.className = "gallery-autoplay";
     playButton.setAttribute("data-gallery-autoplay", "");
     playButton.setAttribute("aria-controls", gallery.panel.id);
@@ -359,21 +439,40 @@
     gallery.playButton = playButton;
     tablist.before(controls);
     controls.append(tablist, playButton);
+    if (element.dataset.gallery === "visibility") {
+      const arrows = document.createElement("div");
+      arrows.className = "gallery-arrows";
+      arrows.innerHTML =
+        '<button type="button" class="gallery-arrow" data-gallery-prev aria-label="Previous ChatGPT answer"><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>' +
+        '<button type="button" class="gallery-arrow" data-gallery-next aria-label="Next ChatGPT answer"><svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></button>';
+      controls.append(arrows);
+      arrows.querySelectorAll("button").forEach((button) => {
+        button.setAttribute("aria-controls", gallery.panel.id);
+        button.addEventListener("click", () =>
+          changeGallery(
+            gallery,
+            gallery.requestedIndex +
+              (button.hasAttribute("data-gallery-next") ? 1 : -1),
+          ),
+        );
+      });
+    }
     updatePlayButton(gallery);
     playButton.addEventListener("click", () => {
+      cancelGalleryChange(gallery);
       gallery.paused = !gallery.paused;
+      gallery.playbackPreference = gallery.paused ? "pause" : "play";
+      try {
+        localStorage.setItem(gallery.playbackKey, gallery.playbackPreference);
+      } catch {
+        // Keep the selected playback mode even when storage is unavailable.
+      }
       updatePlayButton(gallery);
       scheduleGallery(gallery);
     });
-    element.addEventListener("pointerenter", (event) => {
-      if (event.pointerType !== "mouse") return;
-      gallery.hovered = true;
-      scheduleGallery(gallery);
-    });
-    element.addEventListener("pointerleave", (event) => {
-      if (event.pointerType !== "mouse") return;
-      gallery.hovered = false;
-      scheduleGallery(gallery);
+    element.addEventListener("pointerdown", () => {
+      // Pointer input can clear keyboard focus styling without a focus event.
+      requestAnimationFrame(() => scheduleGallery(gallery));
     });
     element.addEventListener("focusin", () => scheduleGallery(gallery));
     element.addEventListener("focusout", () =>
@@ -395,12 +494,50 @@
         }
       });
     });
-    element
-      .querySelector("[data-open-gallery]")
-      .addEventListener("click", (event) => {
-        openLightbox(gallery, event.currentTarget);
+    const imageButton = element.querySelector("[data-open-gallery]");
+    let suppressClick = false;
+    if (element.dataset.gallery === "visibility") {
+      let gesture = null;
+      imageButton.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        suppressClick = false;
+        gallery.dragging = true;
+        imageButton.setPointerCapture(event.pointerId);
+        scheduleGallery(gallery);
       });
+      const finishGesture = (event) => {
+        if (!gesture || gesture.id !== event.pointerId) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        gesture = null;
+        gallery.dragging = false;
+        if (
+          event.type === "pointerup" &&
+          Math.abs(dx) > 45 &&
+          Math.abs(dx) > Math.abs(dy) * 1.4
+        ) {
+          suppressClick = true;
+          changeGallery(gallery, gallery.requestedIndex + (dx < 0 ? 1 : -1));
+        } else {
+          scheduleGallery(gallery);
+        }
+      };
+      imageButton.addEventListener("pointerup", finishGesture);
+      imageButton.addEventListener("pointercancel", finishGesture);
+      imageButton.addEventListener("lostpointercapture", finishGesture);
+    }
+    imageButton.addEventListener("click", (event) => {
+      if (suppressClick && event.detail > 0) {
+        suppressClick = false;
+        return;
+      }
+      openLightbox(gallery, event.currentTarget);
+    });
     renderGallery(gallery, 0);
+    const tabResizeObserver = new ResizeObserver(() => positionTabIndicator(gallery));
+    tabResizeObserver.observe(tablist);
+    tablist.querySelectorAll('[role="tab"]').forEach((tab) => tabResizeObserver.observe(tab));
     galleries.push(gallery);
     galleryObserver.observe(element);
   });

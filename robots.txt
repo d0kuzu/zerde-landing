@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/leads
+Disallow: /landing/api/leads
+
+Sitemap: https://zerde.co/sitemap.xml

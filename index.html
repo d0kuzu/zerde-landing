@@ -7,33 +7,77 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#f6f7f2" />
-    <title>Zerde — Get Seen. Get Found. Get Booked.</title>
+    <title>Zerde | Instagram Reels, ChatGPT Visibility, Booking &amp; CRM</title>
     <meta
       name="description"
-      content="Reels, search visibility, and booking automation for local businesses. We take care of it. Start with a free 30-minute Zerde consultation."
+      content="Explore Instagram Reels, ChatGPT visibility, 24/7 appointment booking and Zerde CRM for local businesses. See how your team can follow up on new inquiries."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zerde" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="robots" content="max-image-preview:large" />
     <meta
       property="og:title"
-      content="Zerde — Get Seen. Get Found. Get Booked."
+      content="Zerde | Instagram Reels, ChatGPT Visibility, Booking &amp; CRM"
     />
     <meta
       property="og:description"
-      content="Reels made for you. A stronger search presence. Bookings around the clock. More time for your business."
+      content="Explore Reels, AI search visibility, appointment booking and Zerde CRM. See the tools and book a free 30-minute consultation."
     />
-    <meta property="og:image" content="assets/products/reels-results.jpg" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231b392f'/%3E%3Cpath d='M19 20h27L19 44h27' stroke='%23d9f99a' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/landing.css?v=ae0373c17d42" />
-    <script src="assets/landing.js?v=9987573deb13" defer></script>
+    <meta property="og:image" content="https://zerde.co/assets/zerde-social.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Zerde — Instagram Reels, ChatGPT visibility and booking automation" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:url" content="https://zerde.co/" />
+    <link rel="canonical" href="https://zerde.co/" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/zerde-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://zerde.co/#organization",
+            "name": "Zerde",
+            "legalName": "Zerde LLC",
+            "url": "https://zerde.co/",
+            "logo": "https://zerde.co/assets/zerde-icon.png",
+            "description": "Zerde provides Instagram Reels, ChatGPT visibility, booking automation and a CRM workspace for local businesses."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://zerde.co/#website",
+            "url": "https://zerde.co/",
+            "name": "Zerde",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://zerde.co/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zerde.co/#webpage",
+            "url": "https://zerde.co/",
+            "name": "Zerde | Instagram Reels, ChatGPT Visibility, Booking & CRM",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://zerde.co/#website" },
+            "mainEntity": { "@id": "https://zerde.co/#organization" },
+            "about": [
+              { "@type": "Service", "@id": "https://zerde.co/services/instagram-reels/#service", "name": "Instagram Reels", "url": "https://zerde.co/services/instagram-reels/" },
+              { "@type": "Service", "@id": "https://zerde.co/services/chatgpt-visibility/#service", "name": "ChatGPT visibility", "url": "https://zerde.co/services/chatgpt-visibility/" },
+              { "@type": "Service", "@id": "https://zerde.co/services/booking-automation/#service", "name": "24/7 booking assistant", "url": "https://zerde.co/services/booking-automation/" },
+              { "@type": "Service", "@id": "https://zerde.co/services/crm/#service", "name": "Zerde CRM", "url": "https://zerde.co/services/crm/" }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="assets/landing.css?v=cda283051546" />
+    <link rel="stylesheet" href="assets/partners.css?v=8e8671041b2d" />
+    <link rel="stylesheet" href="assets/contact.css?v=e28e6d4decda" />
+    <script src="assets/landing.js?v=2b50f82339d9" defer></script>
+    <script src="assets/partners.js?v=d5f436910ba1" defer></script>
+    <script src="assets/contact.js?v=0bb53716e62e" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -52,9 +96,18 @@
           <rect x="3" y="3" width="18" height="18" rx="6" />
           <path d="m10 8 6 4-6 4V8Z" />
         </symbol>
-        <symbol id="i-search" viewBox="0 0 24 24">
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m16 16 5 5" />
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+        </symbol>
+        <symbol id="i-send" viewBox="0 0 24 24">
+          <path d="m22 2-7 20-4-9-9-4L22 2ZM22 2 11 13" />
+        </symbol>
+        <symbol id="i-trend" viewBox="0 0 24 24">
+          <path d="m3 17 6-6 4 4 8-10M14 5h7v7" />
         </symbol>
         <symbol id="i-chat" viewBox="0 0 24 24">
           <path
@@ -82,16 +135,18 @@
 
     <header class="site-nav" id="mainNavbar">
       <div class="container nav-inner">
-        <a class="brand" href="#" aria-label="Zerde home"
+        <a class="brand" href="/" aria-label="Zerde home"
           ><svg class="icon brand-icon" aria-hidden="true">
             <use href="#i-logo" /></svg
           >Zerde<span class="brand-period">.</span></a
         >
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#video-studio">Reels</a
-          ><a href="#ai-visibility">Search visibility</a
-          ><a href="#ai-assistant">24/7 booking</a
-          ><a href="https://schools.zerde.co/">Tutor</a>
+          ><a href="#ai-visibility">ChatGPT visibility</a
+          ><a href="#ai-assistant">24/7 booking</a>
+          <a href="#crm">CRM</a>
+          <a href="https://schools.zerde.co/">Tutor</a>
+          <a href="/guides/">Guides</a>
         </nav>
         <div class="nav-actions">
           <a
@@ -120,12 +175,14 @@
       >
         <a href="#video-studio">Reels <span aria-hidden="true">↗</span></a
         ><a href="#ai-visibility"
-          >Search visibility <span aria-hidden="true">↗</span></a
+          >ChatGPT visibility <span aria-hidden="true">↗</span></a
         ><a href="#ai-assistant"
           >24/7 booking <span aria-hidden="true">↗</span></a
-        ><a href="https://schools.zerde.co/"
-          >Tutor <span aria-hidden="true">↗</span></a
-        ><a href="#faq">A few questions <span aria-hidden="true">↗</span></a>
+        >
+          <a href="#crm">Zerde CRM <span aria-hidden="true">↗</span></a>
+          <a href="https://schools.zerde.co/">Tutor <span aria-hidden="true">↗</span></a>
+          <a href="/guides/">Guides <span aria-hidden="true">↗</span></a>
+          <a href="#faq">Service FAQs <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -135,20 +192,18 @@
           <p class="eyebrow hero-eyebrow">
             <span class="status-dot"></span> For local businesses
           </p>
-          <h1 id="hero-heading">
-            <span class="hero-line">Get seen.</span>
-            <span class="hero-line">Get found.</span><br /><span
-              class="hero-line"
-              >Get
+          <h1 class="hero-heading-services" id="hero-heading">
+            <span class="hero-line">Get clients from Instagram</span>
+            <span class="hero-line">Get found on ChatGPT</span>
+            <span class="hero-line">Get
               <span class="hero-highlight"
-                >booked.<svg viewBox="0 0 370 20" aria-hidden="true">
+                >booked<svg viewBox="0 0 370 20" aria-hidden="true">
                   <path d="M5 13Q160-3 365 8M31 18Q207 6 340 12" /></svg></span
             ></span>
           </h1>
           <p class="hero-lead">
-            Reels. Search visibility. Booking automation.<br /><span
-              >We take care of it.</span
-            >
+            Reach local customers with Instagram Reels and ChatGPT visibility.
+            Handle appointments with a 24/7 assistant and keep track of each lead in Zerde CRM.
           </p>
           <div class="hero-actions">
             <a
@@ -159,23 +214,42 @@
               >Book my free consultation
               <svg class="icon" aria-hidden="true">
                 <use href="#i-diagonal" /></svg></a
-            ><span class="cta-note">30 minutes. A clear next step.</span>
+            >
+            <a class="btn contact-secondary" href="#contact">
+              Reach Out
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
           </div>
-          <a class="explore-link" href="#video-studio"
-            >See what we do <span aria-hidden="true">↓</span></a
-          >
+          <section class="partners" aria-labelledby="partners-heading">
+            <div class="partners-heading">
+              <h2 id="partners-heading">Our partners</h2>
+              <button class="partners-toggle" type="button"
+                aria-label="Pause partner carousel" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-pause" /></svg>
+              </button>
+            </div>
+            <div class="partners-viewport">
+              <div class="partners-track">
+                <ul class="partners-group">
+                  <li class="partner-wordmark"><span>Aveda</span><small>Canada</small></li>
+                  <li class="partner-wordmark"><span>Aveda</span><small>San Francisco</small></li>
+                  <li class="partner-wordmark"><span>Lynnes</span><small>Welding</small></li>
+                </ul>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 
       <nav class="container service-nav" aria-label="Explore our services">
         <a href="#video-studio"
-          ><span class="service-dot dot-lilac"></span><span>Get seen</span
-          ><span class="service-nav-detail">Reels</span
+          ><span class="service-dot dot-lilac"></span><span>Get clients</span
+          ><span class="service-nav-detail">Instagram</span
           ><svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg
         ></a>
         <a href="#ai-visibility"
           ><span class="service-dot dot-mint"></span><span>Get found</span
-          ><span class="service-nav-detail">Search</span
+          ><span class="service-nav-detail">ChatGPT</span
           ><svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg
         ></a>
         <a href="#ai-assistant"
@@ -183,6 +257,9 @@
           ><span class="service-nav-detail">Automation</span
           ><svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg
         ></a>
+        <a href="#crm"><span class="service-dot dot-crm"></span><span>Follow up</span>
+          <span class="service-nav-detail">CRM</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg></a>
       </nav>
 
       <section
@@ -192,15 +269,17 @@
       >
         <div class="container">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow">
-                <span class="section-number">01</span> Reels, made for you
-              </p>
-              <h2 id="reels-heading">
-                One raw clip.<br /><span class="muted-heading"
-                  >Your next viral Reel.</span
-                >
+            <div class="service-heading-copy">
+              <h2 class="service-title" id="reels-heading">
+                <span class="section-number">01</span>
+                <span class="service-title-text">Instagram Reels for local businesses</span>
               </h2>
+              <p class="service-tagline">Your footage. <span class="muted-heading">Reels made for you.</span></p>
+              <p class="section-description">
+                You send us clips from your business. We turn them into
+                short videos you can share on Instagram.
+                <a class="service-details-link" href="/services/instagram-reels/">How our Reels service works <span aria-hidden="true">→</span></a>
+              </p>
             </div>
             <a
               class="round-link"
@@ -279,30 +358,23 @@
                 ></span>
               </button>
             </div>
-            <figcaption class="example-caption">
-              <span>One Reel. Real tour inquiries.</span
-              ><span class="swipe-hint"
-                >Swipe to explore <span aria-hidden="true">↔</span></span
-              ><span class="desktop-hint"
-                >Click any screen to zoom
-                <span aria-hidden="true">↗</span></span
-              >
-            </figcaption>
           </figure>
           <div
             class="outcome-row reels-outcome"
             aria-label="Results from the Reel shown above"
           >
             <div class="main-outcome">
-              <strong>55.8K</strong><span>views on one Reel</span>
+              <strong><svg class="icon metric-icon" aria-hidden="true"><use href="#i-eye" /></svg>55.8K</strong><span>views on one Reel</span>
+            </div>
+            <div class="main-outcome">
+              <strong><svg class="icon metric-icon" aria-hidden="true"><use href="#i-trend" /></svg>$100K</strong><span>sales pipeline from one video</span>
             </div>
             <div class="small-outcome">
-              <strong>240</strong><span>likes</span>
+              <strong><svg class="icon metric-icon" aria-hidden="true"><use href="#i-heart" /></svg>240</strong><span>likes</span>
             </div>
             <div class="small-outcome">
-              <strong>32</strong><span>shares</span>
+              <strong><svg class="icon metric-icon" aria-hidden="true"><use href="#i-send" /></svg>32</strong><span>shares</span>
             </div>
-            <p class="outcome-note">From watching<br />to asking for a tour.</p>
           </div>
         </div>
       </section>
@@ -314,17 +386,17 @@
       >
         <div class="container">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow">
-                <span class="section-number">02</span> Search visibility
-              </p>
-              <h2 id="visibility-heading">
-                Be the business<br /><span class="muted-heading"
-                  >they find.</span
-                >
+            <div class="service-heading-copy">
+              <h2 class="service-title" id="visibility-heading">
+                <span class="section-number">02</span>
+                <span class="service-title-text">ChatGPT search visibility</span>
               </h2>
+              <p class="service-tagline">We’ll help you <span class="muted-heading">get recommended.</span></p>
               <p class="section-description">
-                Help customers discover you on ChatGPT.
+                We review how your services and location are described online.
+                We help make those details clear and consistent so ChatGPT can
+                understand what you offer when people ask for local recommendations.
+                <a class="service-details-link" href="/services/chatgpt-visibility/">How we improve ChatGPT visibility <span aria-hidden="true">→</span></a>
               </p>
             </div>
             <a
@@ -332,7 +404,7 @@
               href="https://calendly.com/zerde_ai/30min"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Talk to Zerde about search visibility"
+              aria-label="Talk to Zerde about ChatGPT visibility"
               ><svg class="icon" aria-hidden="true">
                 <use href="#i-diagonal" /></svg
             ></a>
@@ -344,127 +416,52 @@
             <div class="example-topline">
               <span
                 ><svg class="icon" aria-hidden="true">
-                  <use href="#i-search" />
+                  <use href="#i-chat" />
                 </svg>
                 Recommended in ChatGPT.</span
               ><span class="example-label">A client example</span>
             </div>
-            <div data-visibility-fallback>
-              <div
-                class="rank-comparison"
-                role="img"
-                aria-label="Illustrated comparison of a client's search positions: before 4 to 5, after 1 to 2"
-              >
-                <div class="rank-card rank-before">
-                  <div class="rank-card-header">
-                    <span>Before</span
-                    ><span class="rank-pill">Further down</span>
-                  </div>
-                  <div class="rank-list" aria-hidden="true">
-                    <div><b>01</b><i></i><i></i></div>
-                    <div><b>02</b><i></i><i></i></div>
-                    <div><b>03</b><i></i><i></i></div>
-                    <div class="rank-selected">
-                      <b>04</b><span>Your business</span>
-                    </div>
-                    <div class="rank-selected">
-                      <b>05</b><span>Your business</span>
-                    </div>
-                  </div>
-                </div>
-                <span class="rank-arrow" aria-hidden="true"
-                  ><svg class="icon"><use href="#i-arrow" /></svg
-                ></span>
-                <div class="rank-card rank-after">
-                  <div class="rank-card-header">
-                    <span>After</span
-                    ><span class="rank-pill"
-                      ><span class="status-dot"></span> In the first picks</span
-                    >
-                  </div>
-                  <div class="rank-list" aria-hidden="true">
-                    <div class="rank-selected">
-                      <b>01</b><span>Your business</span
-                      ><svg class="icon"><use href="#i-spark" /></svg>
-                    </div>
-                    <div class="rank-selected">
-                      <b>02</b><span>Your business</span>
-                    </div>
-                    <div><b>03</b><i></i><i></i></div>
-                    <div><b>04</b><i></i><i></i></div>
-                    <div><b>05</b><i></i><i></i></div>
-                  </div>
-                </div>
-              </div>
-              <p class="example-caption">
-                <span>Move up. Get considered.</span
-                ><span>Illustrated comparison</span>
-              </p>
-            </div>
-            <!-- Real client screenshots are configured in productScreens.visibility. -->
-            <div
-              class="gallery visibility-gallery"
-              data-gallery="visibility"
-              hidden
-            >
+            <div class="gallery visibility-gallery" data-gallery="visibility">
               <div
                 class="gallery-tabs"
                 role="tablist"
-                aria-label="Search visibility examples"
+                aria-label="ChatGPT answers"
               ></div>
               <div class="gallery-panel" id="visibility-panel" role="tabpanel">
-                <ol
-                  class="search-podium"
-                  aria-label="First three schools in this ChatGPT answer"
-                >
-                  <li class="podium-place is-featured" data-rank="1">
-                    <span class="podium-school">Cinta Aveda Institute</span>
-                    <div class="podium-step">
-                      <span class="podium-number" aria-hidden="true">01</span>
-                    </div>
-                  </li>
-                  <li class="podium-place" data-rank="2">
-                    <span class="podium-school">Paul Mitchell</span>
-                    <div class="podium-step">
-                      <span class="podium-number" aria-hidden="true">02</span>
-                    </div>
-                  </li>
-                  <li class="podium-place" data-rank="3">
-                    <span class="podium-school">SF Institute</span>
-                    <div class="podium-step">
-                      <span class="podium-number" aria-hidden="true">03</span>
-                    </div>
-                  </li>
-                </ol>
                 <button
-                  class="visibility-proof-link"
+                  class="gallery-image answer-card"
                   data-open-gallery
-                  aria-label="Enlarge search visibility screenshot"
+                  aria-label="Enlarge ChatGPT answer"
                 >
-                  <svg class="icon" aria-hidden="true">
-                    <use href="#i-expand" />
-                  </svg>
-                  See the ChatGPT answer
+                  <span class="answer-card-heading" aria-hidden="true">
+                    <span
+                      ><svg class="icon"><use href="#i-chat" /></svg
+                      >ChatGPT</span
+                    >
+                    <span class="answer-card-kind">Cinta Aveda Institute</span>
+                  </span>
+                  <img
+                    src="assets/products/visibility-chatgpt-05-enhanced.webp"
+                    width="1202"
+                    height="1308"
+                    alt="AI-enhanced ChatGPT excerpt featuring Cinta Aveda Institute for hands-on esthetician training in San Francisco"
+                    loading="lazy"
+                    draggable="false"
+                  />
+                  <span class="answer-card-footer" aria-hidden="true">
+                    <span>AI-enhanced excerpt</span>
+                    <span
+                      >Tap to enlarge
+                      <svg class="icon"><use href="#i-expand" /></svg
+                    ></span>
+                  </span>
                 </button>
-                <div class="gallery-caption" aria-live="polite">
-                  <span class="caption-number"></span>
-                  <p></p>
-                </div>
               </div>
             </div>
           </div>
-          <div class="outcome-row visibility-outcome">
-            <div class="main-outcome rank-outcome">
-              <strong>Top 2</strong>
-              <span>in both answers shown</span>
-            </div>
-            <p class="outcome-note">
-              Closer to the top.<br />Easier to discover.
-            </p>
-          </div>
           <p class="evidence-note">
-            Two answer excerpts for Cinta Aveda Institute. Placement varies by
-            query and time.
+            These excerpts show Cinta Aveda Institute in ChatGPT answers about
+            Bay Area cosmetology schools and esthetician training in San Francisco.
           </p>
         </div>
       </section>
@@ -476,18 +473,17 @@
       >
         <div class="container">
           <div class="section-heading">
-            <div>
-              <p class="eyebrow">
-                <span class="section-number">03</span> Booking automation
-              </p>
-              <h2 id="booking-heading">
-                Your front desk.<br /><span class="muted-heading"
-                  >Always open.</span
-                >
+            <div class="service-heading-copy">
+              <h2 class="service-title" id="booking-heading">
+                <span class="section-number">03</span>
+                <span class="service-title-text">24/7 appointment booking assistant</span>
               </h2>
+              <p class="service-tagline">Your front desk. <span class="muted-heading">Always open.</span></p>
               <p class="section-description">
-                Your bot answers questions right away and helps customers book,
-                day or night.
+                Zerde’s booking assistant answers customer questions and helps
+                schedule appointments, even after you close. Your dashboard
+                shows the conversations and bookings in one place.
+                <a class="service-details-link" href="/services/booking-automation/">How the booking assistant works <span aria-hidden="true">→</span></a>
               </p>
             </div>
             <a
@@ -633,50 +629,119 @@
         </div>
       </section>
 
+      <section class="service-section" id="crm" aria-labelledby="crm-heading">
+        <div class="container">
+          <div class="section-heading">
+            <div class="service-heading-copy">
+              <h2 class="service-title" id="crm-heading">
+                <span class="section-number">04</span>
+                <span class="service-title-text">Zerde CRM</span>
+              </h2>
+              <p class="service-tagline">Who’s following up? <span class="muted-heading">Your whole team can see.</span></p>
+              <p class="section-description">
+                Open a contact to see what they asked, who’s helping them and when you last spoke.
+                Track the next step from the first inquiry to a booked appointment or a sale.
+                <a class="service-details-link" href="/services/crm/">Explore Zerde CRM <span aria-hidden="true">→</span></a>
+              </p>
+            </div>
+            <a class="round-link" href="https://calendly.com/zerde_ai/30min" target="_blank"
+              rel="noopener noreferrer" aria-label="Talk to Zerde about CRM">
+              <svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg>
+            </a>
+          </div>
+          <figure class="service-example crm-example">
+            <figcaption class="example-topline">
+              <span>Inside the sales pipeline</span>
+              <span class="crm-example-label">Example workspace</span>
+            </figcaption>
+            <button class="crm-preview" type="button" data-proof-image="crm"
+              aria-label="Open the example pipeline and workflow gallery">
+              <img src="/assets/products/crm-workspace.webp" width="1600" height="960" alt="Illustrated Zerde CRM pipeline with example opportunities grouped into New inquiry, In conversation and Booked."
+                loading="lazy" decoding="async" />
+              <span class="zoom-label" aria-hidden="true"><svg class="icon"><use href="#i-expand" /></svg> Take a closer look</span>
+            </button>
+          </figure>
+        </div>
+      </section>
+
       <section class="faq-section" id="faq" aria-labelledby="faq-heading">
         <div class="container faq-grid">
           <div>
             <p class="eyebrow">Good to know</p>
             <h2 id="faq-heading">
-              A few<br />
-              quick answers.
+              Questions about<br />
+              Zerde’s services
             </h2>
           </div>
           <div class="faq-list">
             <details>
               <summary>
-                Do I need all three services?<span aria-hidden="true">+</span>
+                Can I start with just one Zerde service?<span aria-hidden="true">+</span>
               </summary>
               <p>
-                Start with what you need: Reels, search visibility, or booking
-                automation. We’ll help you choose on the call.
+                Yes. You can choose Instagram Reels, ChatGPT visibility,
+                booking automation or Zerde CRM individually. If you’re unsure where to
+                start, we’ll talk it through on the free consultation.
               </p>
             </details>
             <details>
               <summary>
-                Who makes the Reels?<span aria-hidden="true">+</span>
+                What do I need to provide for Instagram Reels?<span aria-hidden="true">+</span>
               </summary>
               <p>
-                We do. You share your footage; we turn it into Reels for your
-                business.
+                Share footage from your business, such as a phone clip of a
+                class or service. Zerde turns those clips into Reels for your
+                Instagram account.
               </p>
             </details>
             <details>
               <summary>
-                What happens on the free call?<span aria-hidden="true">+</span>
+                Will my business appear in every ChatGPT recommendation?<span aria-hidden="true">+</span>
               </summary>
               <p>
-                We talk through your business, show you the relevant service,
-                and find a practical next step. It takes 30 minutes.
+                No. ChatGPT’s recommendations vary with the question and can
+                change over time. The Cinta Aveda Institute examples on this
+                page show how one school appeared in individual answers.
               </p>
             </details>
             <details>
               <summary>
-                How soon can we start?<span aria-hidden="true">+</span>
+                Can the booking assistant handle after-hours inquiries?<span aria-hidden="true">+</span>
               </summary>
               <p>
-                Setup usually takes 1–2 weeks. We’ll confirm the scope, timing,
-                and any connections to your existing tools on the call.
+                Yes. The assistant can answer questions and help customers book
+                an appointment while your team is away. You can review those
+                conversations and appointments in your dashboard.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How does Zerde CRM help after someone gets in touch?<span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Your team can see the contact’s conversation history, assign a follow-up
+                and track an appointment or a sale in the pipeline. The channels and
+                reminders available depend on how your workspace is set up.
+              </p>
+            </details>
+            <details>
+              <summary>
+                What happens during the free consultation?<span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                In 30 minutes, we discuss what your business needs, walk through
+                the relevant service, and explain what getting started would
+                involve.
+              </p>
+            </details>
+            <details>
+              <summary>
+                How long does setup take?<span aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Setup usually takes one to two weeks. We’ll confirm the
+                timeline and any connections to tools you already use during
+                the consultation.
               </p>
             </details>
           </div>
@@ -697,31 +762,105 @@
             <h2 id="consultation-heading">
               Less on your plate.<br />More <span>possibility.</span>
             </h2>
-            <a
-              class="btn"
-              href="https://calendly.com/zerde_ai/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Book my free consultation
-              <svg class="icon" aria-hidden="true">
-                <use href="#i-diagonal" /></svg
-            ></a>
+            <div class="contact-cta-actions">
+              <a
+                class="btn"
+                href="https://calendly.com/zerde_ai/30min"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Book my free consultation
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-diagonal" /></svg
+              ></a>
+              <a class="btn contact-secondary" href="#contact">
+                Reach Out
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+            </div>
             <p class="cta-note">
               Free · 30 minutes · Your next step, made clear
             </p>
           </div>
         </div>
       </section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact-grid">
+          <div class="contact-intro">
+            <p class="eyebrow">Let’s get started</p>
+            <h2 id="contact-heading">Your next step.<br /><span class="muted-heading">At your pace.</span></h2>
+            <p class="section-description">
+              Prefer to start with a message? Reach Out and tell us a
+              little about your business. We’ll be in touch.
+            </p>
+          </div>
+          <form class="contact-form" id="lead-form" action="api/leads" method="post" aria-labelledby="contact-form-heading">
+            <h3 id="contact-form-heading">Reach Out</h3>
+            <p class="contact-form-note">Just your name and email to get started.</p>
+            <fieldset class="contact-fields">
+              <legend class="contact-sr-only">Your contact details</legend>
+              <label class="contact-field" for="contact-name">
+                <span>Name</span>
+                <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required />
+              </label>
+              <label class="contact-field" for="contact-email">
+                <span>Email</span>
+                <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+              </label>
+              <label class="contact-field" for="contact-phone">
+                <span>Phone <span class="contact-optional">(optional)</span></span>
+                <input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+              </label>
+              <label class="contact-field" for="contact-business">
+                <span>Business <span class="contact-optional">(optional)</span></span>
+                <input id="contact-business" name="business" type="text" autocomplete="organization" maxlength="160" />
+              </label>
+              <label class="contact-field contact-field-wide" for="contact-service">
+                <span>What can we help with? <span class="contact-optional">(optional)</span></span>
+                <select id="contact-service" name="service">
+                  <option value="">Choose a service</option>
+                  <option value="Reels">Reels</option>
+                  <option value="ChatGPT visibility">ChatGPT visibility</option>
+                  <option value="Booking automation">Booking automation</option>
+                  <option value="CRM">Zerde CRM</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+              </label>
+              <label class="contact-field contact-field-wide" for="contact-message">
+                <span>Anything else? <span class="contact-optional">(optional)</span></span>
+                <textarea id="contact-message" name="message" rows="3" maxlength="2000" placeholder="A little about your business or what you have in mind."></textarea>
+              </label>
+              <div class="contact-trap" aria-hidden="true">
+                <label for="contact-website-url">Leave this field empty</label>
+                <input id="contact-website-url" name="website_url" type="text" tabindex="-1" autocomplete="off" maxlength="200" />
+              </div>
+            </fieldset>
+            <button class="btn contact-submit" type="submit" disabled>
+              <span data-submit-label>Send my details</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </button>
+            <p class="contact-permission">By sending, you agree that Zerde can contact you about your request.</p>
+            <p class="contact-status" id="contact-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+            <noscript><p class="contact-noscript">Please enable JavaScript to send your details, or <a href="https://calendly.com/zerde_ai/30min" target="_blank" rel="noopener noreferrer">book a free consultation</a>.</p></noscript>
+            <div class="contact-call-option">
+              <a href="https://calendly.com/zerde_ai/30min" target="_blank" rel="noopener noreferrer">
+                Or let’s book a call
+                <svg class="icon" aria-hidden="true"><use href="#i-diagonal" /></svg>
+              </a>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer>
       <div class="container footer-inner">
-        <a class="brand" href="#" aria-label="Zerde home"
+        <a class="brand" href="/" aria-label="Zerde home"
           ><svg class="icon brand-icon" aria-hidden="true">
             <use href="#i-logo" /></svg
           >Zerde<span class="brand-period">.</span></a
         >
         <p>More time for what you do best.</p>
+        <a href="/guides/">Explore the guides</a>
         <span>© 2026 Zerde LLC</span>
       </div>
     </footer>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>How to read a conversation-to-booking report without overstating results | Zerde</title>
+    <meta name="description" content="Work through Zerde’s seven-day booking example, reconcile conversations with appointments, and separate booking activity from attendance and marketing attribution." />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="canonical" href="https://zerde.co/guides/read-a-conversation-to-booking-report/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Zerde" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://zerde.co/guides/read-a-conversation-to-booking-report/" />
+    <meta property="og:title" content="How to read a conversation-to-booking report without overstating results" />
+    <meta property="og:description" content="Work through Zerde’s seven-day booking example, reconcile conversations with appointments, and separate booking activity from attendance and marketing attribution." />
+    <meta property="og:image" content="https://zerde.co/assets/products/assistant-dashboard.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1333" />
+    <meta property="og:image:height" content="682" />
+    <meta property="og:image:alt" content="Zerde booking dashboard for a seven-day reporting period" />
+    <meta property="article:published_time" content="2026-12-04" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/zerde-icon.png" />
+    <link rel="stylesheet" href="/assets/landing.css?v=72fe7c1bcc62" />
+    <link rel="stylesheet" href="/assets/service-page.css?v=ea4412e7a780" />
+    <link rel="stylesheet" href="/assets/guides.css?v=d5f52fdf1f32" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://zerde.co/#organization",
+            "name": "Zerde",
+            "url": "https://zerde.co/",
+            "logo": "https://zerde.co/assets/zerde-icon.png"
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#webpage",
+            "url": "https://zerde.co/guides/read-a-conversation-to-booking-report/",
+            "name": "How to read a conversation-to-booking report without overstating results",
+            "isPartOf": {
+              "@id": "https://zerde.co/guides/#webpage"
+            },
+            "breadcrumb": {
+              "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#article"
+            }
+          },
+          {
+            "@type": "Article",
+            "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#article",
+            "url": "https://zerde.co/guides/read-a-conversation-to-booking-report/",
+            "mainEntityOfPage": {
+              "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#webpage"
+            },
+            "headline": "How to read a conversation-to-booking report without overstating results",
+            "description": "Work through Zerde’s seven-day booking example, reconcile conversations with appointments, and separate booking activity from attendance and marketing attribution.",
+            "datePublished": "2026-12-04",
+            "inLanguage": "en",
+            "articleSection": "Booking automation",
+            "author": {
+              "@id": "https://zerde.co/#organization"
+            },
+            "publisher": {
+              "@id": "https://zerde.co/#organization"
+            },
+            "citation": [
+              "https://zerde.co/services/booking-automation/",
+              "https://support.google.com/analytics/answer/11080067?hl=en",
+              "https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate"
+            ],
+            "image": "https://zerde.co/assets/products/assistant-dashboard.png"
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://zerde.co/guides/read-a-conversation-to-booking-report/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://zerde.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://zerde.co/guides/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "How to read a conversation-to-booking report without overstating results",
+                "item": "https://zerde.co/guides/read-a-conversation-to-booking-report/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="service-document">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/" aria-label="Zerde home">
+          <svg class="icon brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5" /></svg>
+          Zerde<span class="brand-period">.</span>
+        </a>
+        <a class="btn btn-small" href="/#contact">Contact Zerde</a>
+      </div>
+    </header>
+    <main class="container guide-page" id="main">
+      <nav class="service-breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / <a href="/guides/#booking-automation">Booking automation</a></nav>
+      <article>
+        <header class="guide-heading">
+          <h1>How to read a conversation-to-booking report without overstating results</h1>
+          <p class="guide-lead">Read a conversation-to-booking report by checking which conversations and appointments it counts, using the same reporting period for both numbers, and following a few records into the calendar. The percentage tells you where to investigate. A calendar entry, an attended appointment and revenue each need their own evidence.</p>
+          <p class="guide-byline">By <a href="/">Zerde</a> · <time datetime="2026-12-04">December 4, 2026</time></p>
+        </header>
+        <div class="guide-layout">
+          <nav class="guide-toc" aria-label="On this page">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#what-can-you-say-about-47-conversations-and-16-bookings">What can you say about 47 conversations and 16 bookings?</a></li>
+              <li><a href="#check-where-the-week-begins-and-ends">Check where the week begins and ends</a></li>
+              <li><a href="#reconcile-a-few-outcomes-with-the-front-desk">Reconcile a few outcomes with the front desk</a></li>
+              <li><a href="#keep-campaign-credit-and-incremental-bookings-separate">Keep campaign credit and incremental bookings separate</a></li>
+              <li><a href="#sources">Sources</a></li>
+            </ol>
+          </nav>
+          <div class="guide-prose">
+            <section id="what-can-you-say-about-47-conversations-and-16-bookings">
+              <h2>What can you say about 47 conversations and 16 bookings?</h2>
+              <p>Zerde publishes a client dashboard showing 47 conversations started and 16 appointments booked in one seven-day period. Dividing 16 by 47 gives 0.3404, or about 34% when rounded to a whole percent. A precise sentence for a weekly update would be, “The booking dashboard showed 16 appointments and 47 conversations started during the seven days we reviewed.” That keeps the counts, window and source together.</p>
+              <p>The screenshot gives no count of people who attended or purchased. It also leaves open whether one person started two conversations, whether a booking related to a conversation from an earlier week, and how reschedules were counted. Calling the remaining 31 conversations “lost leads” would assume each involved a different person ready to book. Some people ask for directions or follow up about a visit they already arranged. Read a sample before assigning an explanation.</p>
+              <figure class="guide-proof"><img src="/assets/products/assistant-dashboard.png" width="1333" height="682" alt="Zerde booking dashboard for a seven-day reporting period" loading="lazy" /><figcaption>The client dashboard shows 47 conversations and 16 appointments booked during the selected seven days.</figcaption></figure>
+            </section>
+            <section id="check-where-the-week-begins-and-ends">
+              <h2>Check where the week begins and ends</h2>
+              <p>Picture a customer who asks about a tour at 10 p.m. Sunday and chooses a time on Monday morning. A report that groups activity by event date can count the conversation in one week and the booking in the next. A report that follows each new conversation forward can credit that booking to the week of the first question. Both can answer useful questions. Write down which convention your report follows, the time zone and how long you let open conversations develop.</p>
+              <p>For a weekly operations meeting, you might track conversations started this week alongside bookings created this week to estimate workload. To study how many inquiries eventually become appointments, take a group that started during a fixed week and check the same group again after an agreed interval. Label those views distinctly. Even when both percentages are arithmetically correct, they can move in different directions around a holiday or a busy event.</p>
+            </section>
+            <section id="reconcile-a-few-outcomes-with-the-front-desk">
+              <h2>Reconcile a few outcomes with the front desk</h2>
+              <p>In your notes, an answer means the customer received the requested information. An inquiry becomes a lead when the person expresses interest in a visit or asks for follow-up. A confirmed booking has an appointment record. One conversation can pass through all three stages. Pick several booked conversations and several with no recorded booking. Work with a colleague who can see the appointment book. Keep individual contact details inside the systems your team already uses. For the review, a reference number and a short outcome usually suffice.</p>
+              <ol><li>Find the last action in the conversation. Did the customer select a time, ask someone to call, receive a link or simply get an answer?</li><li>Check the calendar for the corresponding appointment. If it moved from Tuesday to Thursday, track the current appointment and record your reschedule rule.</li><li>After the scheduled date, ask the desk whether the person attended, cancelled or is still awaiting a decision. Keep future appointments out of an attendance calculation.</li><li>Write down unresolved matches. An unknown outcome can be counted and investigated without guessing which person or appointment it belongs to.</li></ol><p>Suppose a review turns up three people who called the desk after receiving a link. That is an illustrative finding. If staff can match those calls to appointments, describe the route those customers actually took. If they cannot, record the gap so the team can improve the handoff.</p>
+            </section>
+            <section id="keep-campaign-credit-and-incremental-bookings-separate">
+              <h2>Keep campaign credit and incremental bookings separate</h2>
+              <p>A customer might first find your school on Instagram, return through search, ask the assistant about evening classes, and then phone admissions. Who introduced the school, who answered the question and who entered the appointment are three different questions. Google Analytics likewise distinguishes the traffic source associated with a user, a session and an event. When comparing reports, name the dimension and the date range beside the number.</p>
+              <p>An increase after launch can coincide with a promotion or more available appointments. To evaluate a change, compare similar opening periods, note changes in staffing and capacity, and explain any difference in customer mix. A credible claim about how many extra bookings the assistant produced needs a defensible comparison with what would have happened otherwise.</p>
+              <p>Finish the meeting with one change you can verify. If three conversations show customers asking where to park after they book, improve the arrival instructions. Next week, read the same type of conversation again. That action can be worthwhile even if the headline booking rate barely moves.</p>
+            </section>
+            <section id="sources">
+              <h2>Sources</h2>
+              <ul>
+                <li><a href="https://zerde.co/services/booking-automation/">Zerde · How the 24/7 appointment booking assistant works</a></li>
+                <li><a href="https://support.google.com/analytics/answer/11080067?hl=en">Google Analytics Help · Scopes of traffic-source dimensions</a></li>
+                <li><a href="https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate">GOV.UK Service Manual · Measuring completion rate</a></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </article>
+      <aside class="guide-related" aria-label="Related reading">
+        <h2>More on booking automation</h2>
+        <ul>
+          <li><a href="/guides/after-hours-booking-handoffs/">How to answer after-hours booking inquiries and hand them to the morning team</a></li>
+          <li><a href="/guides/booking-calendar-availability-rules/">Why an open calendar slot can still be the wrong appointment</a></li>
+          <li><a href="/guides/pilot-an-appointment-booking-assistant/">Does your business need a booking assistant? Run a one-service pilot</a></li>
+          <li><a href="/services/booking-automation/">Explore the 24/7 booking assistant</a></li>
+        </ul>
+      </aside>
+    </main>
+    <footer>
+      <div class="container service-footer">
+        <nav aria-label="Footer"><a href="/">Zerde home</a> <a href="/guides/">All guides</a></nav>
+        <p>© 2026 Zerde LLC</p>
+      </div>
+    </footer>
+  </body>
+</html>
